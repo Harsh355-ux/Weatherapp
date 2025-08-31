@@ -1,0 +1,155 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* keep content at top */
+  padding: 2rem;
+}
+
+/* Main container full width + height */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 90vh; /* fill most of screen */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+}
+
+/* Title */
+.title {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Search box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-box input {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  width: 280px;
+  outline: none;
+}
+
+.search-box button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #ff9800;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.search-box button:hover {
+  background: #e68900;
+  transform: scale(1.05);
+}
+
+/* Weather card full responsive */
+.weather-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 3rem;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.weather-card h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.temp {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.weather-card p {
+  font-size: 1.4rem;
+  margin: 8px 0;
+}
+
+/* Weather icon */
+
+.weather-icon {
+  font-size: 10rem;               /* Big on desktop */
+  margin: 2rem 0;
+  display: block;
+  text-align: center;
+
+  /* Make icon clear & bright */
+  color: black;                    /* pure white */
+  opacity: 1 !important;          /* force no fading */
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);  /* glow for visibility */
+}
+
+/* Mobile scaling */
+@media (max-width: 768px) {
+  .weather-icon {
+    font-size: 6rem;
+    margin: 1rem 0;
+  }
+}
+
+/* Error */
+.error {
+  color: #ffcccb;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .temp {
+    font-size: 2.3rem;
+  }
+
+  .weather-card {
+    padding: 1.8rem;
+  }
+}
